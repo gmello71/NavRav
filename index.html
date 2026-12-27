@@ -12,8 +12,8 @@
 <meta name="apple-mobile-web-app-title" content="NavRav">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icone-192-azul.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-azul.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@geoman-io/leaflet-geoman-free@2.17.0/dist/leaflet-geoman.css">
 <style>
@@ -237,11 +237,11 @@ body.editar #rec{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 </head>
 <body>
 <div id="entrada" style="display:none"><div id="entCaixa"></div></div>
-<div id="loading"><img src="icon-192.png" alt="" style="width:96px;height:96px;border-radius:22px;margin-bottom:14px"><span id="loadTxt">A abrir o mapa…</span></div>
+<div id="loading"><img src="icone-192-azul.png" alt="" style="width:96px;height:96px;border-radius:22px;margin-bottom:14px"><span id="loadTxt">A abrir o mapa…</span></div>
 <div id="map"></div>
 
 <div id="top" class="bar">
-  <img src="icon-192.png" alt="" style="width:30px;height:30px;border-radius:7px;flex:none"><h1>NavRav</h1>
+  <img src="icone-192-azul.png" alt="" style="width:30px;height:30px;border-radius:7px;flex:none"><h1>NavRav</h1>
   <span id="sync">—</span>
   <button class="ib" id="bAtualizar" aria-label="Atualizar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11 A8 8 0 1 0 17.7 17.7"/><polyline points="20 4 20 11 13 11"/></svg></button>
   <button class="ib" id="bCentro" aria-label="Ver a herdade toda"><svg viewBox="0 0 24 24"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></svg></button>
@@ -1322,7 +1322,7 @@ function confirmarApagarCamada(c, n) {
 
 /* ---------- Ver o que os outros gravaram (atualiza sozinho) ---------- */
 let aAtualizar = false;
-const VERSAO_APP = '27 dez 2026 (c)';
+const VERSAO_APP = '27 dez 2026 (d)';
 $('versao').textContent += ' · versão de ' + VERSAO_APP; // dentro da GestPer não aparece: lá a versão é só uma, a da app completa
 async function versaoNova() { // há uma versão nova da app no site?
   try { const t = await fetch(location.pathname, {cache: 'no-store'}).then(r => r.text()); const m = t.match(/const VERSAO_APP = '([^']+)'/); return m && m[1] !== VERSAO_APP ? m[1] : null; } catch (e) { return null; }
@@ -2791,7 +2791,7 @@ function mostrarEntrada(modo, msg) {
   const caixa = $('entCaixa'), erro = t => { $('entErro').className = 'erro'; $('entErro').textContent = t || ''; }, info = t => { $('entErro').className = 'erro info'; $('entErro').textContent = t; };
   const ocupado = (b, sim) => { b.disabled = sim; b.dataset.t = b.dataset.t || b.textContent; b.textContent = sim ? 'Aguarde…' : b.dataset.t; };
   const fim = r => { ls.set('nr_sessao', r.sessao); ls.set('nr_eu', r.eu); EU = r.eu; if (conviteURL()) history.replaceState(null, '', location.pathname); el.style.display = 'none'; $('loading').style.display = 'flex'; arrancar(); };
-  const cab = '<img src="icon-192.png" alt="" style="width:72px;height:72px;border-radius:18px"><h2 style="margin:10px 0 2px">NavRav</h2>';
+  const cab = '<img src="icone-192-azul.png" alt="" style="width:72px;height:72px;border-radius:18px"><h2 style="margin:10px 0 2px">NavRav</h2>';
   if (modo === 'entrar') {
     caixa.innerHTML = cab + `<p class="msg">${esc(msg || 'Entre com o email e a password da sua conta.')}</p>
       <label for="e_email">Email</label><input id="e_email" type="email" autocomplete="username" autocapitalize="off">

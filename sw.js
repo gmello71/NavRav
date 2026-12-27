@@ -1,7 +1,7 @@
 // NavRav — guarda a app no telemóvel para abrir sem rede.
-const VERSAO = 'nr-2026-12-27b';
+const VERSAO = 'nr-2026-12-27c';
 const ESSENCIAL = [
-  './', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
+  './', './index.html', './manifest.webmanifest', './icone-192-azul.png', './icone-512-azul.png', './apple-touch-icon-azul.png',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',
   'https://cdn.jsdelivr.net/npm/@geoman-io/leaflet-geoman-free@2.17.0/dist/leaflet-geoman.css',
